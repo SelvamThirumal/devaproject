@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1e1b4b;
+  --color-secondary: #f97316;
+  --font-brand: "Inter", sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply font-brand bg-slate-50 text-slate-900; }
+}
