@@ -33,6 +33,13 @@ export default function Footer() {
               Bridging Vedic spiritual traditions with modern professional excellence. 
               Managed by Byte Bridge Enterprises.
             </p>
+             <div className="flex space-x-3">
+            {[Instagram, Facebook, Youtube].map((Icon, i) => (
+              <a key={i} href="#" className="bg-white/5 p-2.5 rounded-lg hover:bg-orange-600 transition-all hover:scale-105">
+                <Icon size={20} />
+              </a>
+            ))}
+          </div>
           </div>
 
           {/* Column 2: Quick Links */}
@@ -50,28 +57,17 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Social */}
+          {/* Column 3: Services */}
           <div>
             <h4 className="font-bold text-orange-500 uppercase tracking-widest text-sm mb-4">
-              Social
+              Services
             </h4>
-            <div className="flex space-x-3">
-              {[Instagram, Facebook, Youtube].map((Icon, i) => (
-                <a key={i} href="#" className="bg-white/5 p-2.5 rounded-lg hover:bg-orange-600 transition-all hover:scale-105">
-                  <Icon size={20} />
-                </a>
-              ))}
-            </div>
-            <div className="mt-4">
-              <h4 className="font-bold text-orange-500 uppercase tracking-widest text-sm mb-3">
-                Services
-              </h4>
-              <ul className="space-y-1.5 text-base text-slate-400">
-                <li><Link to="/astrology" className="hover:text-orange-400 transition-colors">Astrology</Link></li>
-                <li><Link to="/events" className="hover:text-orange-400 transition-colors">Wedding Planning</Link></li>
-                <li><Link to="/rentals" className="hover:text-orange-400 transition-colors">Camera Rentals</Link></li>
-              </ul>
-            </div>
+            <ul className="space-y-1.5 text-base text-slate-400">
+              <li><Link to="/astrology" className="hover:text-orange-400 transition-colors">Astrology</Link></li>
+              <li><Link to="/events" className="hover:text-orange-400 transition-colors">Wedding Planning</Link></li>
+              <li><Link to="/rentals" className="hover:text-orange-400 transition-colors">Camera Rentals</Link></li>
+            </ul>
+            
           </div>
 
           {/* Column 4: Contact + Map */}
@@ -81,14 +77,31 @@ export default function Footer() {
             </h4>
 
             <ul className="space-y-2.5 text-base text-slate-400">
-              <li className="flex gap-2.5 items-center">
-                <Mail className="text-orange-500 flex-shrink-0" size={18}/> 
-                <span>support@daivasankalpam.com</span>
+              {/* Added Details */}
+              <li className="flex gap-2.5 items-start">
+                <MapPin className="text-orange-500 flex-shrink-0 mt-1" size={18}/>
+                <span>
+                  Operated by Byte Bridge Enterprises,<br/>
+                  8, Navilunagar Main Road, Andrahalli,<br/>
+                  Bangalore-560091
+                </span>
               </li>
+
               <li className="flex gap-2.5 items-center">
                 <Phone className="text-orange-500 flex-shrink-0" size={18}/> 
-                <span>+91 98765 43210</span>
+                <span>+91 7022738588</span>
               </li>
+
+              <li className="flex gap-2.5 items-center">
+                <Mail className="text-orange-500 flex-shrink-0" size={18}/> 
+                <span>anjankumarbytebridge@gmail.com</span>
+              </li>
+
+             
+               
+
+               
+
               <li className="flex gap-2.5 items-center">
                 <MapPin className="text-orange-500 flex-shrink-0" size={18}/> 
                 <span>Bangalore, Karnataka, India</span>
@@ -108,9 +121,11 @@ export default function Footer() {
           </div>
 
         </div>
+          
 
         {/* Bottom section */}
         <div className="mt-8 pt-6 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+
           <div className="bg-white/5 px-5 py-3 rounded-xl border border-white/10 flex items-center gap-5">
             <div>
               <p className="text-[11px] text-slate-500 font-black uppercase tracking-widest">Registered GSTIN</p>
@@ -118,11 +133,14 @@ export default function Footer() {
             </div>
             <div className="h-6 w-px bg-white/10" />
             <div className="flex gap-3 text-sm font-black text-slate-500 uppercase tracking-widest">
-              <Link to="/legal#privacy" className="hover:text-orange-400 transition-all">Privacy</Link>
-              <Link to="/legal#terms" className="hover:text-orange-400 transition-all">Terms</Link>
-              <Link to="/legal#refund" className="hover:text-orange-400 transition-all">Refund</Link>
+              <Link to="/privacy-policy" className="hover:text-orange-400 transition-all">Privacy</Link>
+              <Link to="/terms" className="hover:text-orange-400 transition-all">Terms</Link>
+              <Link to="/refund" className="hover:text-orange-400 transition-all">Refund</Link>
             </div>
           </div>
+
+          {/* Social moved here */}
+       
 
           <div className="text-center md:text-right">
             <p className="text-xs font-bold text-slate-600 uppercase tracking-[0.2em]">

@@ -15,8 +15,12 @@ import Rentals from './pages/Rentals';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Payments from './components/Payments';
-import Legal from './pages/Legal';
 
+// Legal Pages
+import Legal from './pages/Legal';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import Terms from './pages/Terms';
+import Refund from './pages/Refund';
 
 // ---------- Scroll To Top ----------
 const ScrollToTop = () => {
@@ -30,7 +34,6 @@ const ScrollToTop = () => {
 
   return null;
 };
-
 
 function App() {
   return (
@@ -55,12 +58,13 @@ function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/payments" element={<Payments />} />
 
-            {/* Legal */}
+            {/* Legal Pages */}
             <Route path="/legal" element={<Legal />} />
-            <Route path="/privacy" element={<Legal />} />
-            <Route path="/terms" element={<Legal />} />
-            <Route path="/refund" element={<Legal />} />
-            <Route path="/disclaimer" element={<Legal />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/refund" element={<Refund />} />
+            
+            
           </Routes>
         </main>
 
