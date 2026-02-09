@@ -15,7 +15,7 @@ const Refund = () => {
             Back to Legal Portal
           </Link>
           <h1 className="text-4xl md:text-6xl font-black text-slate-900 mb-4">Refund & Cancellation Policy</h1>
-          <p className="text-slate-600 text-lg">Effective Date: January 1, 2024</p>
+          <p className="text-slate-600 text-lg">Effective Date: January 1, 2026</p>
         </div>
 
         {/* Main Content */}

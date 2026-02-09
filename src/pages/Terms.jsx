@@ -15,7 +15,7 @@ const Terms = () => {
             Back to Legal Portal
           </Link>
           <h1 className="text-4xl md:text-6xl font-black text-slate-900 mb-4">Terms & Conditions</h1>
-          <p className="text-slate-600 text-lg">Effective Date: January 1, 2024</p>
+          <p className="text-slate-600 text-lg">Effective Date: January 1, 2026</p>
         </div>
 
         {/* Content */}
@@ -334,8 +334,9 @@ const Terms = () => {
             <div className="bg-gradient-to-r from-orange-500 to-amber-500 text-white p-8 rounded-2xl">
               <h2 className="text-2xl font-black mb-4">Contact Information</h2>
               <p className="mb-4">For any questions about these Terms & Conditions, please contact us at:</p>
-              <p className="text-lg font-bold">legal@daivasankalpam.com</p>
-              <p className="text-lg font-bold">+91 98765 43210</p>
+              <p className="text-lg font-bold">Email: anjankumarbytebridge@gmail.com
+                  </p>
+              <p className="text-lg font-bold">Phone: +91 70227 38588</p>
               <p className="mt-4">Byte Bridge Enterprises • GSTIN: 29ABFFB957M1ZN</p>
             </div>
           </section>
