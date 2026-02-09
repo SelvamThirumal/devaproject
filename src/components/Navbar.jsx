@@ -20,7 +20,7 @@ export default function Navbar() {
   // ⭐ Legal removed from dropdown
   const serviceLinks = [
     { name: "Astrology", path: "/astrology" },
-    { name: "Rituals", path: "/rituals" },
+     
     { name: "Events", path: "/events" },
     { name: "Rentals", path: "/rentals" },
   ];

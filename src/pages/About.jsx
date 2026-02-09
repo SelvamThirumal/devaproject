@@ -1,16 +1,10 @@
 import React, { useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Stars, Float, Text, PerspectiveCamera } from '@react-three/drei';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, EffectCoverflow, Pagination } from 'swiper/modules';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-
-import 'swiper/css';
-import 'swiper/css/effect-coverflow';
-import 'swiper/css/pagination';
-
- 
+import images from '../assets/images';
+import homeVideo from '../assets/homevideo.mp4';
 
 const About3DElement = () => {
   const meshRef = useRef();
@@ -25,14 +19,6 @@ const About3DElement = () => {
 };
 
 const About = () => {
-  const aboutGallery = [
-    "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800",
-    "https://images.unsplash.com/photo-1606800052052-a08af7148866?w=800",
-    "https://images.unsplash.com/photo-1519741497674-611481863552?w=800",
-    "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=800",
-    "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800"
-  ];
-
   const stats = [
     { label: "Spiritual Events", value: "500+" },
     { label: "Happy Families", value: "2k+" },
@@ -43,39 +29,67 @@ const About = () => {
   return (
     <div className="bg-[#fffcf9] min-h-screen">
       
-      {/* --- HERO SECTION: ONLY 3D SLIDER --- */}
+      {/* --- HERO SECTION WITH VIDEO --- */}
       <section className="relative h-screen flex flex-col items-center justify-center bg-slate-900 overflow-hidden">
-        <div className="absolute inset-0 z-0 opacity-40">
-          <Canvas>
-            <PerspectiveCamera makeDefault position={[0, 0, 10]} />
-            <About3DElement />
-          </Canvas>
+        <div className="absolute inset-0">
+          <video
+            src={homeVideo}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/50 to-transparent z-10" />
         </div>
 
-        <div className="relative z-10 w-full pt-20">
-          <div className="text-center mb-10">
-             <h2 className="text-orange-500 font-black tracking-[0.6em] uppercase text-xs">Our Divine Journey</h2>
-          </div>
-          <Swiper
-            effect={'coverflow'}
-            grabCursor={true}
-            centeredSlides={true}
-            slidesPerView={'auto'}
-            loop={true}
-            autoplay={{ delay: 2500, disableOnInteraction: false }}
-            coverflowEffect={{ rotate: 35, stretch: 0, depth: 250, modifier: 1, slideShadows: false }}
-            pagination={{ clickable: true }}
-            modules={[EffectCoverflow, Autoplay, Pagination]}
-            className="w-full max-w-7xl"
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center text-white p-6">
+          <motion.span 
+            initial={{ y: 20, opacity: 0 }} 
+            animate={{ y: 0, opacity: 1 }} 
+            transition={{ duration: 1 }}
+            className="text-orange-300 font-bold tracking-[0.3em] uppercase mb-4 text-lg md:text-xl"
           >
-            {aboutGallery.map((img, i) => (
-              <SwiperSlide key={i} className="w-[320px] md:w-[600px]">
-                <div className="relative p-3 bg-white/10 backdrop-blur-md rounded-[3rem] border border-white/20 shadow-2xl">
-                    <img src={img} className="rounded-[2.5rem] w-full h-[450px] object-cover" alt="Gallery" />
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
+            About Daiva Sankalpam
+          </motion.span>
+          
+          <motion.h2 
+            initial={{ y: 30, opacity: 0 }} 
+            animate={{ y: 0, opacity: 1 }} 
+            transition={{ duration: 1, delay: 0.2 }} 
+            className="text-6xl md:text-9xl font-black mb-8 leading-[0.9] tracking-tighter"
+          >
+            OUR <br />LEGACY
+          </motion.h2>
+          
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.4 }}
+            className="text-xl md:text-2xl font-medium mb-10 max-w-3xl text-orange-100"
+          >
+            A Decade of Divine Service & Professional Excellence
+          </motion.p>
+          
+          <motion.div
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 1, delay: 0.6 }}
+            className="flex flex-col md:flex-row gap-6 mt-8"
+          >
+            <Link 
+              to="/contact" 
+              className="bg-orange-600 hover:bg-orange-500 px-12 py-5 rounded-full font-black uppercase tracking-widest text-lg transition-all duration-300 shadow-2xl hover:scale-105"
+            >
+              Contact Us
+            </Link>
+            <Link 
+              to="/astrology" 
+              className="bg-white/20 backdrop-blur-lg border-2 border-white/40 hover:bg-white/40 px-12 py-5 rounded-full font-black uppercase tracking-widest text-lg transition-all duration-300 shadow-2xl hover:scale-105"
+            >
+              Our Services
+            </Link>
+          </motion.div>
         </div>
       </section>
 
@@ -86,14 +100,14 @@ const About = () => {
         <div className="flex flex-col md:flex-row items-center gap-20 mb-64">
           <div className="w-full md:w-1/2 group">
             <div className="relative p-4 bg-white rounded-[4rem] shadow-2xl border border-orange-50 transition-transform duration-500 group-hover:scale-105">
-              <img src="https://images.unsplash.com/photo-1544144433-d50aff500b91?w=800" className="rounded-[3rem] w-full h-[600px] object-cover" alt="Rituals" />
+              <img src={images.PersonalizedJanmaKundli} className="rounded-[3rem] w-full h-[600px] object-cover" alt="Vedic Rituals" />
             </div>
           </div>
           <div className="w-full md:w-1/2 space-y-8">
             <h3 className="text-orange-600 font-bold tracking-widest uppercase">01. Spiritual Purity</h3>
             <h2 className="text-5xl font-black text-slate-900 leading-tight uppercase">Authentic Vedic <br/> Rituals & Poojas</h2>
             <p className="text-slate-600 text-xl leading-relaxed">
-              Our foundation lies in the sacred traditions of our ancestors. We organize Ganapathi Homas and specialized Vedic rituals with utmost devotion.
+              Our foundation lies in the sacred traditions of our ancestors. We organize Ganapathi Homas, Vedic rituals, and spiritual ceremonies with utmost devotion and authenticity.
             </p>
             <div className="pt-6">
               <Link to="/astrology" className="inline-block px-10 py-4 bg-orange-600 text-white font-black rounded-2xl hover:bg-slate-900 transition-all shadow-xl hover:shadow-orange-200 uppercase tracking-widest text-xs">
@@ -107,14 +121,14 @@ const About = () => {
         <div className="flex flex-col md:flex-row-reverse items-center gap-20 mb-64">
           <div className="w-full md:w-1/2 group">
             <div className="relative p-4 bg-white rounded-[4rem] shadow-2xl border border-orange-50 transition-transform duration-500 group-hover:scale-105">
-              <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800" className="rounded-[3rem] w-full h-[600px] object-cover" alt="Events" />
+              <img src={images.grandweddingplanning} className="rounded-[3rem] w-full h-[600px] object-cover" alt="Event Management" />
             </div>
           </div>
           <div className="w-full md:w-1/2 space-y-8">
             <h3 className="text-orange-600 font-bold tracking-widest uppercase">02. Grand Celebrations</h3>
             <h2 className="text-5xl font-black text-slate-900 leading-tight uppercase">Bespoke Divine <br/> Event Management</h2>
             <p className="text-slate-600 text-xl leading-relaxed">
-              We blend thematic decor with spiritual aesthetics, creating venues that look celestial and feel soulful.
+              We blend thematic decor with spiritual aesthetics, creating venues that look celestial and feel soulful. From weddings to corporate events, we handle every detail with precision.
             </p>
             <div className="pt-6">
               <Link to="/events" className="inline-block px-10 py-4 bg-orange-600 text-white font-black rounded-2xl hover:bg-slate-900 transition-all shadow-xl hover:shadow-orange-200 uppercase tracking-widest text-xs">
@@ -128,14 +142,14 @@ const About = () => {
         <div className="flex flex-col md:flex-row items-center gap-20">
           <div className="w-full md:w-1/2 group">
             <div className="relative p-4 bg-white rounded-[4rem] shadow-2xl border border-orange-50 transition-transform duration-500 group-hover:scale-105">
-              <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800" className="rounded-[3rem] w-full h-[600px] object-cover" alt="Rentals" />
+              <img src={images.camera} className="rounded-[3rem] w-full h-[600px] object-cover" alt="Camera Rentals" />
             </div>
           </div>
           <div className="w-full md:w-1/2 space-y-8">
             <h3 className="text-orange-600 font-bold tracking-widest uppercase">03. Cinematic Gear</h3>
             <h2 className="text-5xl font-black text-slate-900 leading-tight uppercase">Premium Production <br/> Rental Solutions</h2>
             <p className="text-slate-600 text-xl leading-relaxed">
-              Capturing divine moments requires the best technology. Our rental division provides high-end cinematography gear.
+              Capturing divine moments requires the best technology. Our rental division provides high-end cinematography gear including cameras, lenses, lighting, and professional equipment.
             </p>
             <div className="pt-6">
               <Link to="/rentals" className="inline-block px-10 py-4 bg-orange-600 text-white font-black rounded-2xl hover:bg-slate-900 transition-all shadow-xl hover:shadow-orange-200 uppercase tracking-widest text-xs">
@@ -159,20 +173,35 @@ const About = () => {
       </section>
 
       {/* --- CALL TO ACTION --- */}
-      <section className="py-40 text-center px-6">
-        <div className="max-w-4xl mx-auto space-y-12">
-          <h2 className="text-5xl md:text-7xl font-black text-slate-900 uppercase leading-none">
-            Ready to Plan Your <br/> <span className="text-orange-600">Divine Journey?</span>
-          </h2>
-          <div className="pt-10 scale-125 flex justify-center">
-        
-          </div>
-          <p className="text-slate-400 text-[10px] font-black tracking-[0.4em] pt-10 uppercase">
-            GSTIN: 29ABFFB957M1ZN | Managed by Byte Bridge Enterprises
-          </p>
+      <section className="py-16 text-center px-6">
+  <div className="max-w-3xl mx-auto space-y-6">
+
+    <h2 className="text-3xl md:text-4xl font-black text-slate-900 uppercase leading-tight">
+      Ready to Plan Your <br/>
+      <span className="text-orange-600">Divine Journey?</span>
+    </h2>
+
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8 }}
+      className="pt-4 flex justify-center"
+    >
+      <Link 
+        to="/contact"
+        className="px-8 py-3 bg-orange-600 text-white font-bold rounded-full text-sm uppercase tracking-wider hover:bg-slate-900 transition-all shadow-lg"
+      >
+        Get in Touch
+      </Link>
+    </motion.div>
+
+  </div>
+</section>
+
+          
+           
         </div>
-      </section>
-    </div>
+       
   );
 };
 

@@ -6,7 +6,10 @@ import { Autoplay, EffectCoverflow } from 'swiper/modules';
 import { motion } from 'framer-motion';
 
 // --- Assets Import ---
+import images from '../assets/images'; // Import your images.js file
 import bg3DImage from '../assets/3dimg2.png';
+import heroVideo from "../assets/cameravideo.mp4";
+
 
 // Swiper Styles
 import 'swiper/css';
@@ -53,88 +56,124 @@ const CameraShowcaseBG = () => {
 const Rentals = () => {
   const rentalInventory = [
     {
-      title: "Canon EOS R5 8K Kit",
-      price: "₹12,000 / Day",
-      desc: "Mirrorless hybrid beast with 45MP and 8K video capability. Perfect for high-end cinematography.",
-      img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=800"
-    },
-    {
-      title: "RED V-RAPTOR XL 8K",
-      price: "Premium Corporate Rate",
-      desc: "Cinema-grade 8K sensor with global shutter behavior. Built for feature films.",
-      img: "https://images.unsplash.com/photo-1589139011550-41ed91f34c65?auto=format&fit=crop&q=80&w=800"
-    },
-    {
-      title: "Arri Alexa Mini LF",
+      title: "3D Camera Image 1",
       price: "Custom Quotation",
-      desc: "Legendary ARRI color science. The gold standard for professional cinematographers.",
-      img: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=800"
+      desc: "Advanced 3D imaging camera for immersive content creation.",
+      img: images.img3d1
     },
     {
-      title: "Red Epic Camera Full Kit",
-      price: "Rent Package per Day",
-      desc: "Complete professional package including: Camera Body, CP2 Lens Kit, Alura Zoom Lens, Lilliput Monitor, MattBox, Flexy Reflector, 2 Lights, Monitor, Focus Puller Assistant, Camera Assistant, Tripod, Gimbal",
-      img: "https://images.unsplash.com/photo-1593069567131-53a0614dde1d?auto=format&fit=crop&q=80&w=800"
+      title: "3D Camera Image 2",
+      price: "Premium Rate",
+      desc: "High-end 3D camera system for professional 3D filming.",
+      img: images.img3d2
     },
     {
-      title: "Canon 5D Mark 4 Camera Kit",
-      price: "Rent Package per Day",
-      desc: "Professional DSLR package including: Camera Body, 16-35mm Lens, 24-105mm Lens, 70-200mm Zoom Lens, 50mm Prime Lens, MattBox, Flexy Reflector, 2 Lights, Lapel Mic, Tripod, Camera Assistant",
-      img: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&q=80&w=800"
+      title: "ARRI Camera",
+      price: "Premium Corporate Rate",
+      desc: "Legendary ARRI camera with exceptional color science for cinema production.",
+      img: images.arricamera
     },
     {
-      title: "Canon 5D Mark 3 Camera Full Kit",
-      price: "₹8,500 / Day",
-      desc: "Complete HD camera package including: Camera Body, CP2 Lens Kit, 70-200mm Zoom Lens, Lilliput Monitor, MattBox, Flexy Reflector, 2 Lights, Lapel Mic, Camera Assistant, Tripod",
-      img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=800"
-    },
-    {
-      title: "Black Magic 4K Camera Kit",
+      title: "Black Magic 8K Camera",
       price: "Professional Rate",
-      desc: "High-performance 4K cinema camera setup with professional accessories for film production.",
-      img: "https://images.unsplash.com/photo-1512798743216-3c3e9e56e3c9?auto=format&fit=crop&q=80&w=800"
+      desc: "Cinema-grade 8K camera with exceptional dynamic range.",
+      img: images.blackmagic8k
+    },
+    {
+      title: "Professional Camera",
+      price: "₹8,500 / Day",
+      desc: "Versatile professional camera for various shooting scenarios.",
+      img: images.camera
+    },
+    {
+      title: "Camera Store Display",
+      price: "Exhibition Rate",
+      desc: "Complete camera store setup for exhibitions and displays.",
+      img: images.camerstore
+    },
+    {
+      title: "Canon Camera",
+      price: "Standard Rental",
+      desc: "Reliable Canon camera for photography and videography.",
+      img: images.canon
+    },
+    {
+      title: "Canon 1 Series",
+      price: "Premium Rate",
+      desc: "Flagship Canon 1 series camera for professional photographers.",
+      img: images.canon1
+    },
+    {
+      title: "Canon 5D Camera",
+      price: "₹10,000 / Day",
+      desc: "Classic Canon 5D camera loved by photographers worldwide.",
+      img: images.canon5dcamera
+    },
+    {
+      title: "Canon 5D Full Kit",
+      price: "Complete Package Rate",
+      desc: "Complete Canon 5D kit with all essential accessories.",
+      img: images.canon5dcamerafullkit
+    },
+    {
+      title: "Canon Full Kit",
+      price: "Professional Package",
+      desc: "Comprehensive Canon camera kit with multiple lenses and accessories.",
+      img: images.canonfullkit
+    },
+    {
+      title: "Canon SLR Camera",
+      price: "Basic Rental",
+      desc: "Traditional Canon SLR camera for photography enthusiasts.",
+      img: images.canonslrcmera
     },
     {
       title: "DJI Phantom 4K Drone",
       price: "Aerial Package Rate",
-      desc: "Professional aerial cinematography drone with 4K camera capabilities for stunning overhead shots.",
-      img: "https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&q=80&w=800"
+      desc: "Professional aerial cinematography drone with 4K camera capabilities.",
+      img: images.djp4kdrone
     },
     {
-      title: "GoPro 4K Camera Full Kit",
-      price: "Adventure Package Rate",
-      desc: "Complete action camera setup with all accessories for sports, adventure, and POV filming.",
-      img: "https://images.unsplash.com/photo-1520170350707-b2da5994d8fd?auto=format&fit=crop&q=80&w=800"
-    },
-    {
-      title: "Canon 5D Mark 3 HD Camera Kit",
-      price: "Professional HD Package",
-      desc: "HD camera package including: Canon 4 Lenses, Flexy Reflector, Camera Assistant, 2 Professional Lights",
-      img: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&q=80&w=800"
-    },
-    {
-      title: "Canon DSLR 65D Camera Kit",
-      price: "Basic Professional Package",
-      desc: "Entry-level professional package including: Canon Camera with 2 Lenses, 2 Battery Chargers",
-      img: "https://images.unsplash.com/photo-1552168324-d612d77725e3?auto=format&fit=crop&q=80&w=800"
-    },
-    {
-      title: "Professional Gimbal System",
+      title: "Gimbal System",
       price: "Daily Rental",
-      desc: "3-axis motorized gimbal for smooth camera movements and stabilization.",
-      img: "https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&q=80&w=800"
+      desc: "3-axis motorized gimbal for smooth camera stabilization.",
+      img: images.gimblessystem
     },
     {
-      title: "DJI Osmo Pocket Camera",
-      price: "Compact Camera Rental",
-      desc: "Portable 3-axis gimbal camera for stable footage on the go.",
-      img: "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&q=80&w=800"
+      title: "GoPro Camera",
+      price: "Adventure Package Rate",
+      desc: "Action camera for sports and adventure filming.",
+      img: images.goprocamera
     },
     {
-      title: "RED MX Cinema Camera",
+      title: "Professional Microphone",
+      price: "Audio Package",
+      desc: "High-quality microphone for professional audio recording.",
+      img: images.microphone
+    },
+    {
+      title: "Pocket Camera",
+      price: "Compact Rental",
+      desc: "Portable camera for on-the-go filming.",
+      img: images.pocketcamera
+    },
+    {
+      title: "RED Cinema Camera",
       price: "Premium Cinema Rate",
-      desc: "Professional cinema camera system for high-end film production.",
-      img: "https://images.unsplash.com/photo-1593069567131-53a0614dde1d?auto=format&fit=crop&q=80&w=800"
+      desc: "Professional RED cinema camera for high-end film production.",
+      img: images.redkamera
+    },
+    {
+      title: "Camera Slider System",
+      price: "Daily Rental",
+      desc: "Professional slider for smooth tracking shots.",
+      img: images.slidercamera
+    },
+    {
+      title: "Sony Camera",
+      price: "Professional Rate",
+      desc: "Advanced Sony camera with excellent video capabilities.",
+      img: images.sony
     }
   ];
 
@@ -143,48 +182,49 @@ const Rentals = () => {
       title: "Professional Lighting Kit",
       price: "Various Packages",
       desc: "Complete lighting setups including LED panels, fresnels, and softboxes",
-      img: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w-800"
+      img: images.camera // You can replace with appropriate image from your collection
     },
     {
       title: "Camera Slider System",
       price: "Daily Rental",
       desc: "Motorized and manual sliders for smooth tracking shots",
-      img: "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&q=80&w=800"
+      img: images.slidercamera
     },
     {
       title: "Flexy Reflector Kit",
       price: "Accessory Rental",
       desc: "Professional reflectors for perfect lighting control",
-      img: "https://images.unsplash.com/photo-1548357519-8af7f6d0f0d8?auto=format&fit=crop&q=80&w=800"
+      img: images.camerstore // You can replace with appropriate image
     },
     {
       title: "Professional Tripod System",
       price: "Various Models",
       desc: "Heavy-duty tripods and fluid heads for stable shooting",
-      img: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80&w=800"
+      img: images.canonfullkit // You can replace with appropriate image
     },
     {
       title: "Wireless Lapel Microphone",
       price: "Audio Package",
       desc: "Professional wireless lavalier mic systems for clear audio",
-      img: "https://images.unsplash.com/photo-1599661046286-309c5a2b37c9?auto=format&fit=crop&q=80&w=800"
+      img: images.microphone
     },
     {
       title: "Canon Professional Lenses",
       price: "Lens Rental",
       desc: "Complete range of Canon EF and RF lenses for every need",
-      img: "https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&q=80&w=800"
+      img: images.canon1 // You can replace with appropriate image
     },
     {
       title: "Panasonic Video Camera",
       price: "Broadcast Package",
       desc: "Professional broadcast and ENG video camera systems",
-      img: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&q=80&w=800"
+      img: images.camera // You can replace with appropriate image
     }
   ];
 
   return (
-    <div className="bg-orange-50 min-h-screen relative overflow-x-hidden">
+   <div className="bg-white min-h-screen relative overflow-x-hidden">
+
       
       {/* --- 3D BACKGROUND LAYER --- */}
       <div className="fixed inset-0 z-0 pointer-events-none">
@@ -204,35 +244,37 @@ const Rentals = () => {
       {/* --- UI CONTENT LAYER --- */}
       <div className="relative z-10">
         {/* HERO SECTION */}
-        <section className="h-screen flex flex-col items-center justify-center pt-20 px-4 text-center">
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1 }}
-          >
-            <h1 className="text-orange-600 font-bold tracking-[0.5em] uppercase text-lg md:text-2xl mb-4 md:mb-6">Professional Camera Gear Rentals</h1>
-          </motion.div>
-          
-          <Swiper
-            effect={'coverflow'}
-            grabCursor={true}
-            centeredSlides={true}
-            slidesPerView={'auto'}
-            loop={true}
-            autoplay={{ delay: 3000 }}
-            coverflowEffect={{ rotate: 30, stretch: 0, depth: 300, modifier: 1, slideShadows: false }}
-            modules={[EffectCoverflow, Autoplay]}
-            className="w-full max-w-5xl"
-          >
-            {rentalInventory.slice(0, 5).map((item, i) => (
-              <SwiperSlide key={i} className="w-[300px] md:w-[450px]">
-                <div className="bg-white/40 backdrop-blur-xl p-3 rounded-[3rem] border border-white shadow-2xl">
-                  <img src={item.img} className="rounded-[2.5rem] w-full h-[350px] object-cover" alt="inventory" />
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </section>
+      {/* HERO VIDEO SECTION */}
+<section className="relative h-screen w-full overflow-hidden">
+
+  {/* Background Video */}
+  <video
+    autoPlay
+    loop
+    muted
+    playsInline
+    className="absolute top-0 left-0 w-full h-full object-cover"
+  >
+    <source src={heroVideo} type="video/mp4" />
+  </video>
+
+  {/* Dark Overlay */}
+  <div className="absolute inset-0 bg-black/40"></div>
+
+  {/* Hero Text */}
+  <div className="relative z-10 flex items-center justify-center h-full text-center px-4">
+    <motion.div
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 1 }}
+    >
+      <h1 className="text-white font-bold tracking-[0.5em] uppercase text-lg md:text-3xl mb-6">
+        Professional Camera Gear Rentals
+      </h1>
+    </motion.div>
+  </div>
+
+</section>
 
         {/* MAIN CAMERA KITS SECTION */}
         <div className="py-40 max-w-7xl mx-auto px-6 space-y-64">
@@ -245,12 +287,19 @@ const Rentals = () => {
               className={`flex flex-col ${i % 2 !== 0 ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-20`}
             >
               <div className="w-full md:w-1/2">
-                <div className="relative bg-white/70 backdrop-blur-3xl p-4 rounded-[4rem] border border-white shadow-2xl">
-                  <img src={kit.img} className="rounded-[3.5rem] w-full h-[500px] object-cover shadow-inner" alt={kit.title} />
-                </div>
+               <div className="relative bg-white
+ p-4 rounded-[4rem] border border-white shadow-2xl flex items-center justify-center h-[500px] overflow-hidden">
+  <img
+    src={kit.img}
+    className="rounded-[3.5rem] max-h-full max-w-full object-contain shadow-inner transition-transform duration-500 hover:scale-110"
+    alt={kit.title}
+  />
+</div>
+
               </div>
 
-              <div className="w-full md:w-1/2 space-y-6">
+              <div className="w-full md:w-1/2 space-y-6 bg-white/85 backdrop-blur-md p-10 rounded-3xl shadow-xl">
+
                 <div className="h-1.5 w-20 bg-orange-500 rounded-full"></div>
                 <h2 className="text-5xl font-black text-slate-900 uppercase">{kit.title}</h2>
                 <p className="text-orange-600 text-3xl font-black tracking-tighter">{kit.price}</p>
@@ -290,8 +339,13 @@ const Rentals = () => {
                 className="bg-white/70 backdrop-blur-xl p-8 rounded-[3rem] border border-white shadow-2xl"
               >
                 <div className="mb-6">
-                  <img src={item.img} className="rounded-[2rem] w-full h-[250px] object-cover shadow-inner" alt={item.title} />
-                </div>
+  <img
+    src={item.img}
+    className="rounded-[2rem] w-full h-[250px] object-contain shadow-inner"
+    alt={item.title}
+  />
+</div>
+
                 <h3 className="text-2xl font-black text-slate-900 mb-3">{item.title}</h3>
                 <p className="text-orange-600 text-xl font-black mb-4">{item.price}</p>
                 <p className="text-slate-700 mb-6">{item.desc}</p>

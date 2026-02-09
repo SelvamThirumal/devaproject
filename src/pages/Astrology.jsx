@@ -1,14 +1,11 @@
 import React, { useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Text, Float, Stars, PerspectiveCamera, useScroll, ScrollControls } from '@react-three/drei';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, EffectCoverflow, Pagination } from 'swiper/modules';
 import { motion } from 'framer-motion';
 
-// Swiper Styles
-import 'swiper/css';
-import 'swiper/css/effect-coverflow';
-import 'swiper/css/pagination';
+// Import ALL images as default export
+import images from '../assets/images';  // Changed this line
+import astrologyVideo from '../assets/astrology/astorology.mp4';
 
 // --- 3D Background (Zodiac & Cosmic Symbols) ---
 const ZodiacScene = () => {
@@ -48,41 +45,34 @@ const ZodiacScene = () => {
 };
 
 const Astrology = () => {
-  const heroImages = [
-    "https://images.unsplash.com/photo-1515942400420-2b98fed1f515?w=800",
-    "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800",
-    "https://images.unsplash.com/photo-1532983330958-4b32bc9bb07d?w=800",
-    "https://images.unsplash.com/photo-1502333303334-44bc9d39f185?w=800",
-  ];
-
   const astroServices = [
     {
       title: "Personalized Janma Kundli",
       number: "01",
       desc: "Your birth chart is the blueprint of your destiny. Our Vedic experts meticulously analyze the position of nine planets across the twelve houses at the exact moment of your birth. This detailed reading covers your personality, career path, health, and spiritual growth. We provide accurate predictions based on ancient Parashara and Jaimini systems to help you navigate life's challenges with confidence.",
       longDesc: "Includes Shodashvarga analysis, Ashtakvarga calculations, and detailed Mahadasha/Antardasha timelines for the next 20 years.",
-      img: "https://images.unsplash.com/photo-1515942400420-2b98fed1f515?w=800"
+      img: images.PersonalizedJanmaKundli  // Changed this
     },
     {
       title: "Match Making (Guna Milan)",
       number: "02",
       desc: "Ensure a harmonious and prosperous marital journey through our comprehensive Ashtakoota matching. We go beyond simple point-counting; our astrologers check for Mangal Dosha, Bhakoot Dosha, and Nadi Dosha. We analyze the psychological compatibility (Manas-Milan) and long-term financial stability between partners to ensure a 'happily ever after' that is grounded in cosmic alignment.",
       longDesc: "Deep analysis of the 7th house (Marriage) and 2nd house (Family) for both charts to ensure spiritual and physical compatibility.",
-      img: "https://images.unsplash.com/photo-1532983330958-4b32bc9bb07d?w=800"
+      img: images.MatchMaking  // Changed this
     },
     {
       title: "Career & Financial Guidance",
       number: "03",
       desc: "Struggling to find the right profession or facing financial stagnation? We analyze your 10th house (Karma) and 11th house (Gains) to identify the most lucrative career paths. Whether it's business, government service, or creative arts, our planetary insights reveal the right timing for job changes, investments, and new ventures. Turn your planetary obstacles into stepping stones for success.",
       longDesc: "Identification of 'Dhana Yogas' in your chart and specific remedies to strengthen the planets responsible for wealth and status.",
-      img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800"
+      img: images.carreerguide  // Changed this
     },
     {
       title: "Dosha Parihara & Remedies",
       number: "04",
       desc: "Mitigate the negative influences of Shani Sade Sati, Rahu-Ketu transitions, or Kaal Sarp Dosha through authentic Vedic remedies. We prescribe specific gemstone recommendations, mantra chanting protocols, and simple yet powerful ritualistic charities (Daan). Our approach is scientific and practical, focusing on balancing the energy vibrations around you to bring peace and prosperity.",
       longDesc: "Personalized remedial measures that combine psychological counseling with traditional Vedic rituals for holistic well-being.",
-      img: "https://images.unsplash.com/photo-1502333303334-44bc9d39f185?w=800"
+      img: images.dhosaparigarm  // Changed this
     }
   ];
 
@@ -103,52 +93,36 @@ const Astrology = () => {
 
       <main className="relative z-10">
         
-        {/* HERO SECTION */}
-        <section className="h-screen flex flex-col justify-center items-center px-4 pt-20">
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
-            className="text-center mb-10"
-          >
-            <h1 className="text-6xl md:text-8xl font-black mb-4">
-              Celestial <span className="text-orange-600 italic">Wisdom</span>
-            </h1>
-            <p className="text-gray-500 tracking-[0.3em] uppercase text-sm font-bold">
-              Ancient Vedic Science for Modern Life
-            </p>
-          </motion.div>
+        <section className="relative h-screen w-full overflow-hidden">
 
-          <Swiper
-            modules={[Autoplay, EffectCoverflow, Pagination]}
-            effect="coverflow"
-            centeredSlides
-            slidesPerView="auto"
-            loop
-            autoplay={{ delay: 3500 }}
-            pagination={{ clickable: true }}
-            coverflowEffect={{
-              rotate: 15,
-              stretch: 0,
-              depth: 300,
-              modifier: 1,
-              slideShadows: false,
-            }}
-            className="w-full max-w-6xl mx-auto"
-          >
-            {heroImages.map((img, i) => (
-              <SwiperSlide key={i} className="!w-[85%] md:!w-[50%]">
-                <div className="rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white">
-                  <img
-                    src={img}
-                    alt={`Astrology Service ${i + 1}`}
-                    className="w-full h-[400px] md:h-[550px] object-cover"
-                  />
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </section>
+  {/* Background Video */}
+  <video
+    src={astrologyVideo}
+    autoPlay
+    muted
+    loop
+    playsInline
+    className="absolute inset-0 w-full h-full object-cover"
+  />
+
+  {/* Overlay */}
+  <div className="absolute inset-0 bg-black/40"></div>
+
+  {/* Center Content */}
+  <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4">
+
+    <h1 className="text-6xl md:text-8xl font-black text-white mb-4">
+      Celestial <span className="text-orange-500 italic">Wisdom</span>
+    </h1>
+
+    <p className="text-gray-200 tracking-[0.3em] uppercase text-sm font-bold">
+      Ancient Vedic Science for Modern Life
+    </p>
+
+  </div>
+
+</section>
+
 
         {/* SERVICES SECTION */}
         <div className="max-w-7xl mx-auto px-4 md:px-6 mt-20">
@@ -214,34 +188,38 @@ const Astrology = () => {
         </div>
 
         {/* FOOTER CALL TO ACTION */}
-        <section className="py-20 md:py-40 bg-slate-950 text-white rounded-t-[5rem] md:rounded-t-[12rem] mt-20 relative overflow-hidden">
-          <div className="max-w-4xl mx-auto text-center px-6 relative z-10">
-            <h3 className="text-4xl md:text-7xl font-bold mb-8">
-              Consult the <span className="text-orange-500">Stars</span> Today
-            </h3>
-            
-            <p className="text-gray-400 text-xl md:text-2xl mb-12 font-light">
-              Let the celestial alignment guide your path towards prosperity and peace. 
-              Our experts are ready to decode your destiny.
-            </p>
-            
-            <motion.button
-              whileHover={{ scale: 1.05, boxShadow: "0px 0px 20px rgb(249, 115, 22)" }}
-              whileTap={{ scale: 0.95 }}
-              className="px-12 py-5 bg-orange-600 rounded-full font-black text-xl hover:bg-orange-500 transition-all cursor-pointer"
-            >
-              Book Your Consultation
-            </motion.button>
+        <section className="py-10 md:py-16 bg-gray-100 text-gray-800 rounded-t-[2rem] md:rounded-t-[3rem] mt-12 relative overflow-hidden">
 
-            <div className="mt-24 pt-10 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-6 opacity-40 text-xs tracking-[0.3em]">
-              <p>© 2024 DIVINE ASTROLOGY CENTER</p>
-              <p>TRUSTED BY 10,000+ SEEKERS</p>
-            </div>
-          </div>
-          
-          {/* Background Decorative Gradient */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-orange-900/20 via-transparent to-transparent pointer-events-none" />
-        </section>
+  <div className="max-w-3xl mx-auto text-center px-6 relative z-10">
+
+    <h3 className="text-2xl md:text-4xl font-semibold mb-4">
+      Consult the <span className="text-orange-500">Stars</span> Today
+    </h3>
+
+    <p className="text-gray-500 text-base md:text-lg mb-6">
+      Let the celestial alignment guide your path towards prosperity and peace. 
+      Our experts are ready to decode your destiny.
+    </p>
+
+    <motion.button
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.95 }}
+      className="px-6 py-3 bg-orange-500 rounded-full font-semibold text-white text-base hover:bg-orange-400 transition-all cursor-pointer shadow-md"
+    >
+      Book Your Consultation
+    </motion.button>
+
+    <div className="mt-10 pt-4 border-t border-gray-300 flex flex-col md:flex-row justify-between items-center gap-3 opacity-60 text-xs tracking-[0.2em]">
+      <p>© 2024 DIVINE ASTROLOGY CENTER</p>
+      <p>TRUSTED BY 10,000+ SEEKERS</p>
+    </div>
+
+  </div>
+
+  {/* Soft Decorative Gradient */}
+  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_center,_rgba(249,115,22,0.08),transparent)] pointer-events-none" />
+
+</section>
 
       </main>
     </div>

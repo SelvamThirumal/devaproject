@@ -12,36 +12,39 @@ import Astrology from './pages/Astrology';
 import Rituals from './pages/Rituals';
 import Events from './pages/Events';
 import Rentals from './pages/Rentals';
-import About from './pages/About'; 
+import About from './pages/About';
 import Contact from './pages/Contact';
 import Payments from './components/Payments';
-import Legal from './pages/Legal'; 
+import Legal from './pages/Legal';
 
-// --- Scroll To Top Engine ---
+
+// ---------- Scroll To Top ----------
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
 
   useLayoutEffect(() => {
-    // Hash (#privacy madhiri) illana mattum top-ku kootitu ponom
-    // Instant behavior use panna page jump theriyadhu
     if (!hash) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      window.scrollTo(0, 0);
     }
   }, [pathname, hash]);
 
   return null;
 };
 
+
 function App() {
   return (
     <Router>
-      {/* Page url maaruna udane scroll panna idhu dhaan kaaranam */}
       <ScrollToTop />
 
-      <div className="flex flex-col min-h-screen relative selection:bg-orange-500 selection:text-white">
+      {/* ⭐ MAIN LAYOUT WRAPPER */}
+      <div className="min-h-screen flex flex-col selection:bg-orange-500 selection:text-white">
+
+        {/* NAVBAR */}
         <Navbar />
 
-        <main className="flex-grow">
+        {/* PAGE CONTENT */}
+        <main className="flex-grow flex flex-col">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/astrology" element={<Astrology />} />
@@ -51,8 +54,8 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/payments" element={<Payments />} />
-            
-            {/* Legal routes */}
+
+            {/* Legal */}
             <Route path="/legal" element={<Legal />} />
             <Route path="/privacy" element={<Legal />} />
             <Route path="/terms" element={<Legal />} />
@@ -61,10 +64,12 @@ function App() {
           </Routes>
         </main>
 
-        {/* WhatsApp, Insta Buttons Right Side-la Sticky-ah irukkum */}
-        <FloatingActionButtons /> 
+        {/* Floating Buttons */}
+        <FloatingActionButtons />
 
+        {/* FOOTER */}
         <Footer />
+
       </div>
     </Router>
   );

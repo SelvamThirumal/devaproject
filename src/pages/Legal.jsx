@@ -68,7 +68,8 @@ const Legal = () => {
   }, [hash]);
 
   return (
-    <div className="bg-slate-50 min-h-screen pt-32 pb-20 relative overflow-hidden selection:bg-orange-500 selection:text-white">
+    <div className="bg-slate-50 min-h-screen flex flex-col pt-32 pb-20 relative overflow-hidden selection:bg-orange-500 selection:text-white">
+
       
       {/* THREE.JS BACKGROUND */}
       <div className="fixed inset-0 z-0 pointer-events-none opacity-30">

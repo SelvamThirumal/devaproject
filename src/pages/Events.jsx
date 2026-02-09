@@ -5,6 +5,10 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, EffectCoverflow, Pagination } from 'swiper/modules';
 import { motion } from 'framer-motion';
 
+// Import all images from your images.js file
+import images from '../assets/images';
+import eventVideo from "../assets/weddingevent/eventvideo.mp4";
+
 // Swiper Styles
 import 'swiper/css';
 import 'swiper/css/effect-coverflow';
@@ -43,40 +47,33 @@ const Scene = () => {
 };
 
 const Events = () => {
-  const heroImages = [
-    "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1585129049162-71fa2b335956?q=80&w=1974&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop",
-  ];
-
   const eventServices = [
     { 
       title: "Grand Wedding Planning", 
       desc: "When you think of a traditional wedding with us, imagine a royal celebration! We handle everything from the engagement ceremony to the final farewell. Our experts specialize in various cultural wedding styles including South Indian, North Indian, and fusion ceremonies. We coordinate auspicious timing, create exquisite mandap floral arrangements, and provide authentic cuisine that feels like home cooking. Every ritual is guided by experienced scholars to ensure divine blessings.", 
       longDesc: "Our comprehensive service includes guest management, ceremonial setups, swing decorations, and professional photography that captures the essence of your special day. We don't just plan weddings; we create timeless memories.",
-      img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop",
+      img: images.grandweddingplanning,
       number: "01"
     },
     { 
       title: "Sacred House Warming Ceremonies", 
       desc: "Building your dream home is just the beginning. Our House Warming service ensures your new home is filled with positive energy and prosperity. We organize Vastu Pooja, Ganapathi Homam, and Navagraha Shanthi with meticulous attention to traditional scriptures. From arranging sacred rituals to traditional meals for guests, we manage both spiritual and practical aspects.", 
       longDesc: "We blend contemporary decor with traditional rituals, ensuring the ceremonies look beautiful in your modern living space while maintaining authentic spiritual significance.",
-      img: "https://images.unsplash.com/photo-1585129049162-71fa2b335956?q=80&w=1974&auto=format&fit=crop",
+      img: images.sacredhousewarming,
       number: "02"
     },
     { 
       title: "Baby Naming & Blessing Ceremonies", 
       desc: "Celebrate the newest addition to your family with grace and tradition. For Naming Ceremonies, we create beautiful cradle setups using fresh flowers and traditional decorations. For Baby Showers, we focus on the mother's comfort with traditional music, beautiful accessories, and elaborate multi-course feasts. Our team ensures these intimate family moments are stress-free and spiritually meaningful.", 
       longDesc: "Special emphasis on creating a serene environment that is safe and welcoming for both mother and newborn, with traditional music and carefully curated rituals.",
-      img: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop",
+      img: images.cradleceremony,
       number: "03"
     },
     { 
       title: "Corporate & Business Inaugurations", 
       desc: "Launch your new venture with the perfect balance of professional excellence and divine blessings. We specialize in office openings, factory inaugurations, and store launches. Our services include VIP guest management, professional audio-visual setups, ribbon-cutting ceremonies, and traditional blessings for equipment and workspace. We bridge corporate standards with traditional values seamlessly.", 
       longDesc: "We provide premium branding, sophisticated event setups, and high-end catering that creates lasting impressions on clients and stakeholders.",
-      img: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop",
+      img: images.corporateinogaration,
       number: "04"
     }
   ];
@@ -99,53 +96,100 @@ const Events = () => {
       {/* --- MAIN CONTENT --- */}
       <main className="relative z-10">
         
-        {/* HERO SECTION WITH SLIDER */}
-        <section className="h-screen flex flex-col justify-center items-center px-4 pt-20">
-          <motion.h1 
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1 }}
-            className="text-6xl md:text-8xl font-black text-center mb-10"
+        {/* HERO SECTION WITH BIG VIDEO */}
+        <section className="relative h-screen flex items-center justify-center px-4">
+          {/* Video Container - Full Screen Background */}
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.5 }}
+            className="absolute inset-0 z-0"
           >
-            Divine <span className="text-orange-600 italic">Moments</span>
-          </motion.h1>
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full object-cover"
+            >
+              <source src={eventVideo} type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+            
+            {/* Dark Overlay for Better Text Readability */}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70"></div>
+          </motion.div>
 
-          <Swiper
-            modules={[Autoplay, EffectCoverflow, Pagination]}
-            effect="coverflow"
-            centeredSlides
-            slidesPerView="auto"
-            loop
-            autoplay={{ delay: 3000 }}
-            pagination={{ clickable: true }}
-            coverflowEffect={{
-              rotate: 20,
-              stretch: 0,
-              depth: 200,
-              modifier: 1,
-              slideShadows: false,
-            }}
-            className="w-full max-w-6xl mx-auto"
-          >
-            {heroImages.map((img, i) => (
-              <SwiperSlide
-                key={i}
-                className="!w-[80%] md:!w-[60%]"
+          {/* Content Overlay */}
+          <div className="relative z-10 text-center max-w-6xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.5 }}
+            >
+              <motion.h1 
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1, delay: 0.8 }}
+                className="text-6xl md:text-8xl lg:text-9xl font-black text-white mb-4 md:mb-6 leading-tight"
               >
-                <div className="rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white">
-                  <img
-                    src={img}
-                    alt={`Event Service ${i + 1}`}
-                    className="w-full h-[450px] md:h-[550px] object-cover"
-                  />
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
+                Divine <span className="text-orange-400 italic">Moments</span>
+              </motion.h1>
 
-          <p className="mt-8 text-center text-xl text-gray-600 font-medium tracking-widest uppercase">
-            Scroll to explore our sacred services
-          </p>
+              <motion.p 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 1.2 }}
+                className="text-xl md:text-2xl lg:text-3xl text-orange-100 mb-6 md:mb-8 font-light tracking-wide"
+              >
+                Creating timeless memories with traditional elegance and divine blessings
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.8, delay: 1.5 }}
+                className="inline-flex items-center gap-4 bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full border border-white/20"
+              >
+                <svg className="w-6 h-6 text-orange-300 animate-bounce" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                </svg>
+                <span className="text-white font-medium tracking-widest uppercase text-sm md:text-base">
+                  Scroll to explore our sacred services
+                </span>
+              </motion.div>
+            </motion.div>
+          </div>
+
+          {/* Play/Pause Button - Bottom Right */}
+          <motion.button
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 2 }}
+            className="absolute bottom-8 right-8 z-20 bg-white/20 backdrop-blur-sm p-3 md:p-4 rounded-full hover:bg-white/30 transition-all group"
+            onClick={(e) => {
+              const video = document.querySelector('video');
+              if (video.paused) {
+                video.play();
+                e.currentTarget.innerHTML = `
+                  <svg class="w-6 h-6 md:w-8 md:h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                  </svg>
+                `;
+              } else {
+                video.pause();
+                e.currentTarget.innerHTML = `
+                  <svg class="w-6 h-6 md:w-8 md:h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                `;
+              }
+            }}
+          >
+            <svg className="w-6 h-6 md:w-8 md:h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </motion.button>
         </section>
 
         {/* SERVICES SECTION */}
@@ -207,34 +251,37 @@ const Events = () => {
         </div>
 
         {/* FOOTER SECTION */}
-        <section className="py-20 md:py-40 bg-gray-950 text-white rounded-t-[4rem] md:rounded-t-[10rem] mt-20">
-          <div className="max-w-4xl mx-auto text-center px-6">
-            <h3 className="text-3xl md:text-5xl font-bold mb-6 md:mb-8">
-              Ready to Begin Your Divine Journey?
-            </h3>
-            
-            <p className="text-gray-400 text-lg md:text-xl mb-8 md:mb-12">
-              Divine Moments ensures every ceremony is a masterpiece of tradition, elegance, and perfection.
-            </p>
-            
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="inline-block px-8 py-4 md:px-10 md:py-5 bg-orange-600 rounded-full font-bold text-lg md:text-xl hover:bg-orange-500 transition-colors cursor-pointer shadow-lg"
-            >
-              Contact Us Now
-            </motion.button>
-            
-            <div className="mt-16 md:mt-20 pt-8 border-t border-gray-800">
-              <p className="opacity-30 text-sm tracking-[0.3em] md:tracking-[0.5em]">
-                DIVINE MOMENTS EVENT MANAGEMENT
-              </p>
-              <p className="mt-4 opacity-30 text-sm">
-                GSTIN: 29ABFFB957M1ZN | License No: DMEM/2024/001
-              </p>
-            </div>
-          </div>
-        </section>
+       <section className="py-10 md:py-16 bg-gray-100 text-gray-800 rounded-t-[2rem] md:rounded-t-[3rem] mt-12">
+  <div className="max-w-3xl mx-auto text-center px-6">
+
+    <h3 className="text-2xl md:text-3xl font-semibold mb-4">
+      Ready to Begin Your Divine Journey?
+    </h3>
+
+    <p className="text-gray-500 text-base md:text-lg mb-6">
+      Divine Moments ensures every ceremony is a masterpiece of tradition, elegance, and perfection.
+    </p>
+
+    <motion.button
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.95 }}
+      className="inline-block px-6 py-3 bg-orange-500 rounded-full font-semibold text-white text-base hover:bg-orange-400 transition-colors shadow-md"
+    >
+      Contact Us Now
+    </motion.button>
+
+    <div className="mt-10 pt-4 border-t border-gray-300">
+      <p className="opacity-50 text-xs tracking-[0.2em]">
+        DIVINE MOMENTS EVENT MANAGEMENT
+      </p>
+      <p className="mt-2 opacity-50 text-xs">
+        GSTIN: 29ABFFB957M1ZN | License No: DMEM/2024/001
+      </p>
+    </div>
+
+  </div>
+</section>
+
 
       </main>
     </div>
