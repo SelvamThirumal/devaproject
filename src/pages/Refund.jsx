@@ -360,12 +360,14 @@ const Refund = () => {
                 <div className="space-y-6">
                   <div>
                     <h4 className="font-bold mb-2 text-orange-300">Email Refund Request</h4>
-                    <p className="text-slate-300">Send to: refunds@daivasankalpam.com</p>
+                    <p className="text-slate-300">Send to: anjankumarbytebridge@gmail.com</p>
                     <p className="text-sm text-slate-400 mt-1">Include subject: "Refund Request - [Your Name]"</p>
                   </div>
                   <div>
                     <h4 className="font-bold mb-2 text-orange-300">Phone Request</h4>
-                    <p className="text-slate-300">Call: +91 98765 43210</p>
+                    <p className="text-slate-300">Call: +91 70227 38588
+ 
+</p>
                     <p className="text-sm text-slate-400 mt-1">Available Mon-Sat, 10 AM - 6 PM IST</p>
                   </div>
                   <div>

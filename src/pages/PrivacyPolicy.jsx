@@ -206,8 +206,8 @@ const PrivacyPolicy = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <h3 className="text-lg font-bold mb-2 text-orange-300">Data Protection Officer</h3>
-                  <p>Email: privacy@daivasankalpam.com</p>
-                  <p>Phone: +91 98765 43210</p>
+                  <p>Email: anjankumarbytebridge@gmail.com</p>
+                  <p>Phone: +91 70227 38588</p>
                 </div>
                 <div>
                   <h3 className="text-lg font-bold mb-2 text-orange-300">Legal Address</h3>
