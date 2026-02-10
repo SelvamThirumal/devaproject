@@ -44,11 +44,13 @@ export default function Navbar() {
     { name: "Rentals", path: "/rentals" },
   ];
 
+  // ⭐ CONTACT BUTTON ADD PANNA PLACE
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
     { name: "Legal", path: "/legal" },
     { name: "Payments", path: "/payments" },
+    { name: "Contact", path: "/contact" },   // ✅ NEW
   ];
 
   return (
@@ -77,7 +79,7 @@ export default function Navbar() {
             Home
           </NavLink>
 
-          {/* ⭐ ATTRACTIVE DROPDOWN */}
+          {/* DROPDOWN */}
           <div className="relative" ref={dropdownRef}>
             <div
               ref={dropdownButtonRef}
@@ -129,7 +131,7 @@ export default function Navbar() {
 
       </div>
 
-      {/* ⭐ MOBILE MENU */}
+      {/* MOBILE MENU */}
       {mobileMenuOpen && (
         <div className="lg:hidden absolute left-0 right-0 top-full bg-white shadow-xl border-t z-[5000] animate-slideDown">
 

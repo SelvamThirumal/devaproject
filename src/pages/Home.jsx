@@ -107,20 +107,13 @@ export default function Home() {
         </div>
         
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center text-white p-6">
-          <motion.span 
-            initial={{ y: 20, opacity: 0 }} 
-            animate={{ y: 0, opacity: 1 }} 
-            transition={{ duration: 1 }}
-            className="text-orange-300 font-bold tracking-[0.3em] uppercase mb-4 text-lg md:text-xl"
-          >
-            Premium Spiritual & Professional Services
-          </motion.span>
+        
           
           <motion.h2 
             initial={{ y: 30, opacity: 0 }} 
             animate={{ y: 0, opacity: 1 }} 
             transition={{ duration: 1, delay: 0.2 }} 
-            className="text-6xl md:text-9xl lg:text-[10rem] font-black mb-8 leading-[0.9] tracking-tighter"
+            className="text-3xl md:text-6xl lg:text-[10rem] font-black mb-8 leading-[0.9] tracking-tighter"
           >
             DAIVA <br />SANKALPAM
           </motion.h2>
