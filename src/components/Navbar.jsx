@@ -11,6 +11,7 @@ export default function Navbar() {
   const dropdownRef = useRef(null);
   const dropdownButtonRef = useRef(null);
 
+  // CLOSE DROPDOWN OUTSIDE CLICK
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
@@ -26,8 +27,20 @@ export default function Navbar() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  // ⭐ BULLETPROOF SCROLL
   const scrollTop = () => {
+
     window.scrollTo({ top: 0, behavior: "smooth" });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+
+    const scrollables = document.querySelectorAll("*");
+    scrollables.forEach(el => {
+      if (el.scrollHeight > el.clientHeight) {
+        el.scrollTop = 0;
+      }
+    });
+
     setMobileMenuOpen(false);
     setDropdownOpen(false);
   };
@@ -44,26 +57,22 @@ export default function Navbar() {
     { name: "Rentals", path: "/rentals" },
   ];
 
-  // ⭐ CONTACT BUTTON ADD PANNA PLACE
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
     { name: "Legal", path: "/legal" },
     { name: "Payments", path: "/payments" },
-    { name: "Contact", path: "/contact" },   // ✅ NEW
+    { name: "Contact", path: "/contact" },
   ];
 
   return (
     <nav className="fixed top-0 w-full z-[5000] bg-white/95 backdrop-blur-xl border-b border-orange-100 py-4 md:py-5 shadow-md">
 
-      {/* HEADER */}
       <div className="max-w-[1400px] mx-auto flex justify-between items-center px-4 md:px-6 lg:px-10">
 
         {/* LOGO */}
         <Link to="/" onClick={scrollTop} className="flex items-center gap-3 md:gap-5">
-          <img
-            src={logo}
-            alt="logo"
+          <img src={logo} alt="logo"
             className="h-14 w-14 md:h-16 md:w-16 rounded-2xl border shadow-lg"
           />
           <span className="text-xl md:text-2xl font-black">
@@ -79,7 +88,6 @@ export default function Navbar() {
             Home
           </NavLink>
 
-          {/* DROPDOWN */}
           <div className="relative" ref={dropdownRef}>
             <div
               ref={dropdownButtonRef}
@@ -90,20 +98,13 @@ export default function Navbar() {
             </div>
 
             {dropdownOpen && (
-              <div className="
-                absolute mt-3 w-60
-                bg-white/90 backdrop-blur-lg
-                shadow-2xl rounded-2xl border
-                overflow-hidden
-                animate-fade
-                z-[6000]
-              ">
+              <div className="absolute mt-3 w-60 bg-white shadow-2xl rounded-2xl border overflow-hidden">
                 {serviceLinks.map(link => (
                   <NavLink
                     key={link.path}
                     to={link.path}
                     onClick={scrollTop}
-                    className="block px-6 py-4 font-semibold hover:bg-orange-50 hover:text-orange-600 transition-all"
+                    className="block px-6 py-4 font-semibold hover:bg-orange-50 hover:text-orange-600"
                   >
                     {link.name}
                   </NavLink>
@@ -121,7 +122,7 @@ export default function Navbar() {
 
         </div>
 
-        {/* MOBILE BUTTON */}
+        {/* MOBILE BTN */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="lg:hidden text-3xl"
@@ -133,13 +134,12 @@ export default function Navbar() {
 
       {/* MOBILE MENU */}
       {mobileMenuOpen && (
-        <div className="lg:hidden absolute left-0 right-0 top-full bg-white shadow-xl border-t z-[5000] animate-slideDown">
+        <div className="lg:hidden absolute left-0 right-0 top-full bg-white shadow-xl border-t z-[5000]">
 
-          {/* CLOSE BUTTON */}
           <div className="flex justify-end px-4 pt-3">
             <button
               onClick={() => setMobileMenuOpen(false)}
-              className="text-2xl font-bold text-slate-600 hover:text-red-500"
+              className="text-2xl font-bold"
             >
               ✕
             </button>
@@ -152,13 +152,12 @@ export default function Navbar() {
                 key={link.path}
                 to={link.path}
                 onClick={scrollTop}
-                className="block px-6 py-4 text-slate-700 hover:bg-orange-50 rounded-xl font-bold"
+                className="block px-6 py-4 hover:bg-orange-50 rounded-xl font-bold"
               >
                 {link.name}
               </NavLink>
             ))}
 
-            {/* SERVICES ACCORDION */}
             <button
               onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
               className="w-full text-left px-6 py-4 font-bold bg-orange-50 rounded-xl"
@@ -180,25 +179,6 @@ export default function Navbar() {
           </div>
         </div>
       )}
-
-      {/* animations */}
-      <style>{`
-        @keyframes slideDown {
-          from { opacity:0; transform:translateY(-10px); }
-          to { opacity:1; transform:translateY(0); }
-        }
-        .animate-slideDown {
-          animation: slideDown 0.25s ease-out;
-        }
-
-        @keyframes fade {
-          from {opacity:0; transform:translateY(10px);}
-          to {opacity:1;}
-        }
-        .animate-fade {
-          animation: fade 0.2s ease;
-        }
-      `}</style>
 
     </nav>
   );

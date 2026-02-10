@@ -1,19 +1,28 @@
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
+export default function ScrollToTop() {
 
-  useEffect(() => {
-    // Agar hash (#privacy) irundha scroll panna koodathu, 
-    // ஏன்னா legal page logic adhai handle pannum.
-    // Illana direct-ah top-ku scroll pannanum.
-    if (!hash) {
-      window.scrollTo(0, 0);
-    }
-  }, [pathname, hash]);
+  const location = useLocation();
+
+  useLayoutEffect(() => {
+
+    // ⭐ Reset main window scroll
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant"
+    });
+
+    // ⭐ Backup resets (browser compatibility)
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+
+    // ⭐ Handle possible custom scroll containers (lightweight)
+    const container = document.querySelector("#root");
+    if (container) container.scrollTop = 0;
+
+  }, [location.key]);  // ⭐ triggers every navigation
 
   return null;
-};
-
-export default ScrollToTop;
+}
