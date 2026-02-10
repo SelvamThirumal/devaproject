@@ -105,8 +105,7 @@ export default function Footer() {
             <ul className="space-y-2 text-base text-slate-400 font-medium">
               {[
                 { path: "/", label: "Home" },
-                { path: "/rentals", label: "Rentals" },
-                { path: "/events", label: "Events" },
+                 
                 { path: "/payments", label: "Payments" },
                 { path: "/about", label: "About" },
                 { path: "/contact", label: "Contact" }

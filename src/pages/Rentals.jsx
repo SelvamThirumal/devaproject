@@ -499,7 +499,7 @@ const Rentals = () => {
         </div>
       </div>
 
-      <FloatingContactButton />
+     
     </div>
   );
 };
