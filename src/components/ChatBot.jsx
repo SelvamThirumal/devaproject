@@ -1,69 +1,67 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 const ChatBot = () => {
+
   const navigate = useNavigate();
+  const WHATSAPP_LINK = "https://wa.me/917022738588";
 
   const [messages, setMessages] = useState([
     {
       from: "bot",
-      text: "Hello 👋 Ask me anything about our services!"
+      text: "Hello 👋 Ask me anything about our services!",
+      whatsapp: WHATSAPP_LINK
     }
   ]);
 
   const [input, setInput] = useState("");
 
-  // ---------- INTENT MATCHING ----------
+  // ⭐ Scroll reference
+  const bottomRef = useRef(null);
+
+  // ⭐ Auto scroll when messages update
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
+
+  // ---------- INTENT MATCH ----------
   const getResponse = (msg) => {
+
     msg = msg.toLowerCase();
 
-    // Astrology
     if (/astro|horoscope|kundli|jathagam|prediction|zodiac/.test(msg)) {
       return {
-        text: "🔮 We provide Astrology services including horoscope reading and matching.",
+        text: "🔮 We provide Astrology services including horoscope reading.",
         link: "/astrology",
         button: "View Astrology"
       };
     }
 
-    // Events / Marriage
-    if (/marriage|wedding|event|engagement|function|ceremony/.test(msg)) {
+    if (/marriage|wedding|event|engagement|function/.test(msg)) {
       return {
-        text: "💍 We organize complete marriage and event planning services.",
+        text: "💍 We organize complete marriage and event planning.",
         link: "/events",
         button: "View Events"
       };
     }
 
-    // Camera Rental
-    if (/camera|dslr|lens|rent|photo|shoot|videography/.test(msg)) {
+    if (/camera|dslr|rent|photo|video/.test(msg)) {
       return {
-        text: "📸 We offer professional camera rental services.",
+        text: "📸 Professional camera rental services available.",
         link: "/rentals",
         button: "View Rentals"
       };
     }
 
-    // Booking / Contact → WhatsApp (ADDED)
-    if (/book|reserve|contact|appointment/.test(msg)) {
+    if (/pay|payment|price/.test(msg)) {
       return {
-        text: "You can chat with us directly on WhatsApp 🙂",
-        whatsapp: "https://wa.me/917022738588",
-        button: "Chat on WhatsApp"
-      };
-    }
-
-    // Payment
-    if (/pay|payment|razorpay|price/.test(msg)) {
-      return {
-        text: "Secure payments are handled through Razorpay.",
-        link: "/payments",
+        text: "Proceed to our secure payment page.",
+        link: "/payment",
         button: "Go to Payment"
       };
     }
 
-    // About
-    if (/about|company|who are you|info/.test(msg)) {
+    if (/about|company|info/.test(msg)) {
       return {
         text: "Learn more about our organization.",
         link: "/about",
@@ -71,42 +69,14 @@ const ChatBot = () => {
       };
     }
 
-    // Terms
-    if (/terms|conditions|rules/.test(msg)) {
-      return {
-        text: "Please review our terms and conditions.",
-        link: "/terms",
-        button: "View Terms"
-      };
-    }
-
-    // Privacy
-    if (/privacy|policy|data/.test(msg)) {
-      return {
-        text: "Your privacy matters to us.",
-        link: "/privacy-policy",
-        button: "Privacy Policy"
-      };
-    }
-
-    // Refund
-    if (/refund|cancel/.test(msg)) {
-      return {
-        text: "Check refund and cancellation details.",
-        link: "/refund",
-        button: "Refund Policy"
-      };
-    }
-
-    // Default
     return {
-      text: "I'm here to help 🙂 Ask about astrology, events, rentals, booking, or payment.",
-      link: null
+      text: "🙂 For faster help please chat with us on WhatsApp."
     };
   };
 
   // ---------- SEND ----------
   const sendMessage = () => {
+
     if (!input.trim()) return;
 
     const userMsg = { from: "user", text: input };
@@ -116,11 +86,11 @@ const ChatBot = () => {
       from: "bot",
       text: response.text,
       link: response.link,
-      whatsapp: response.whatsapp,
-      button: response.button
+      button: response.button,
+      whatsapp: WHATSAPP_LINK
     };
 
-    setMessages([...messages, userMsg, botMsg]);
+    setMessages(prev => [...prev, userMsg, botMsg]);
     setInput("");
   };
 
@@ -134,7 +104,9 @@ const ChatBot = () => {
 
       {/* Messages */}
       <div className="h-80 overflow-y-auto p-3 flex flex-col space-y-3">
+
         {messages.map((msg, i) => (
+
           <div
             key={i}
             className={`max-w-[85%] px-3 py-2 rounded-lg text-sm
@@ -143,33 +115,40 @@ const ChatBot = () => {
                 : "self-start bg-gray-200 text-black"
               }`}
           >
+
             <div>{msg.text}</div>
 
             {/* Route Button */}
             {msg.link && (
               <button
                 onClick={() => navigate(msg.link)}
-                className="mt-2 bg-black text-white text-xs px-3 py-1 rounded hover:bg-gray-800"
+                className="mt-2 bg-black text-white text-xs px-3 py-1 rounded"
               >
                 {msg.button}
               </button>
             )}
 
-            {/* WhatsApp Button */}
-            {msg.whatsapp && (
+            {/* ⭐ Default WhatsApp Button */}
+            {msg.from === "bot" && (
               <button
-                onClick={() => window.open(msg.whatsapp, "_blank")}
+                onClick={() => window.open(WHATSAPP_LINK, "_blank")}
                 className="mt-2 bg-green-500 text-white text-xs px-3 py-1 rounded hover:bg-green-600"
               >
-                {msg.button}
+                Chat on WhatsApp
               </button>
             )}
+
           </div>
         ))}
+
+        {/* ⭐ Scroll Anchor */}
+        <div ref={bottomRef}></div>
+
       </div>
 
       {/* Input */}
       <div className="flex border-t">
+
         <input
           className="flex-1 p-2 outline-none text-sm"
           value={input}
@@ -184,7 +163,9 @@ const ChatBot = () => {
         >
           Send
         </button>
+
       </div>
+
     </div>
   );
 };
