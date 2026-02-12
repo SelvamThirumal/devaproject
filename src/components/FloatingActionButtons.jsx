@@ -21,23 +21,25 @@ const FloatingActionButtons = () => {
     },
 
     // ✅ REAL WHATSAPP SVG
-    {
-      icon: (
-        <svg
-          viewBox="0 0 24 24"
-          width="26"
-          height="26"
-          fill="white"
-          className="drop-shadow-md"
-        >
-          <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.5 0 .16 5.35.16 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.78 11.78 0 005.82 1.48h.01c6.55 0 11.89-5.35 11.89-11.95 0-3.18-1.24-6.16-3.43-8.42z"/>
-        </svg>
-      ),
-      color:"bg-gradient-to-b from-[#25D366] to-[#128C7E]",
-      link:"https://wa.me/917022738588",
-      target:"_blank",
-      pulse:true
-    },
+   {
+  icon: (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 32 32"
+      width="26"
+      height="26"
+      fill="white"
+      className="drop-shadow-md"
+    >
+      <path d="M16.04 3C9.41 3 4 8.39 4 15c0 2.39.7 4.72 2.02 6.73L4 29l7.47-1.96A12.94 12.94 0 0016.04 28C22.66 28 28 22.61 28 16S22.66 3 16.04 3zm0 22.1c-2.05 0-4.05-.55-5.8-1.6l-.42-.25-4.43 1.16 1.18-4.31-.27-.44A9.97 9.97 0 016.1 15c0-5.48 4.46-9.93 9.94-9.93s9.93 4.45 9.93 9.93-4.45 10.1-9.93 10.1zm5.45-7.6c-.3-.15-1.77-.88-2.04-.98-.27-.1-.47-.15-.66.15-.2.3-.76.98-.93 1.18-.17.2-.34.22-.64.07-.3-.15-1.27-.47-2.41-1.5-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.66-1.6-.91-2.2-.24-.58-.49-.5-.66-.51h-.56c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.46s1.07 2.85 1.22 3.05c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.41.25-.69.25-1.28.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+  ),
+  color: "bg-gradient-to-b from-[#25D366] to-[#128C7E]",
+  link: "https://wa.me/917022738588",
+  target: "_blank",
+  pulse: true
+},
+
 
     {
       icon:<PhoneCall size={24} className="drop-shadow-md" />,
@@ -115,31 +117,33 @@ const FloatingActionButtons = () => {
 
       {/* ⭐ CHAT POPUP FINAL POSITION */}
       <AnimatePresence>
-        {openChat && (
-          <motion.div
-            initial={{opacity:0,y:40,scale:0.85}}
-            animate={{opacity:1,y:0,scale:1}}
-            exit={{opacity:0,y:40,scale:0.85}}
-            transition={{type:"spring",stiffness:220}}
-            className="
-              fixed
-              bottom-44 md:bottom-48
+      {openChat && (
+        <motion.div
+          initial={{ opacity: 0, y: 40, scale: 0.85 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 40, scale: 0.85 }}
+          transition={{ type: "spring", stiffness: 220 }}
+          className="
+            fixed
 
-              /* MOBILE PERFECT */
-              left-2 right-2
+            /* ✅ POSITION — moved down */
+            bottom-10 md:bottom-11
 
-              /* DESKTOP ORIGINAL */
-              md:left-auto
-              md:right-0
-              md:translate-x-[-115px]
+            /* MOBILE PERFECT */
+            left-2 right-2
 
-              z-[998]
-            "
-          >
-            <ChatBot/>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            /* DESKTOP ORIGINAL */
+            md:left-auto
+            md:right-0
+            md:translate-x-[-115px]
+
+            z-[998]
+          "
+        >
+          <ChatBot />
+        </motion.div>
+      )}
+    </AnimatePresence>
 
     </>
   );

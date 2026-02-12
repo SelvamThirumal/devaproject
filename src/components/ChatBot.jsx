@@ -44,12 +44,12 @@ const ChatBot = () => {
       };
     }
 
-    // Booking
+    // Booking / Contact → WhatsApp (ADDED)
     if (/book|reserve|contact|appointment/.test(msg)) {
       return {
-        text: "You can proceed to booking from our contact page.",
-        link: "/contact",
-        button: "Book Now"
+        text: "You can chat with us directly on WhatsApp 🙂",
+        whatsapp: "https://wa.me/917022738588",
+        button: "Chat on WhatsApp"
       };
     }
 
@@ -110,13 +110,13 @@ const ChatBot = () => {
     if (!input.trim()) return;
 
     const userMsg = { from: "user", text: input };
-
     const response = getResponse(input);
 
     const botMsg = {
       from: "bot",
       text: response.text,
       link: response.link,
+      whatsapp: response.whatsapp,
       button: response.button
     };
 
@@ -145,11 +145,21 @@ const ChatBot = () => {
           >
             <div>{msg.text}</div>
 
-            {/* CLICK BUTTON */}
+            {/* Route Button */}
             {msg.link && (
               <button
                 onClick={() => navigate(msg.link)}
                 className="mt-2 bg-black text-white text-xs px-3 py-1 rounded hover:bg-gray-800"
+              >
+                {msg.button}
+              </button>
+            )}
+
+            {/* WhatsApp Button */}
+            {msg.whatsapp && (
+              <button
+                onClick={() => window.open(msg.whatsapp, "_blank")}
+                className="mt-2 bg-green-500 text-white text-xs px-3 py-1 rounded hover:bg-green-600"
               >
                 {msg.button}
               </button>
