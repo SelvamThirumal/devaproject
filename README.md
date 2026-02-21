@@ -1,41 +1,50 @@
-Project Overview
+# Daiva Sankalpam Website
 
-Daiva Sankalpam is a devotional platform created to share spiritual information, events, and services in a user-friendly digital experience.
+A modern devotional website built using React and Vite, designed to provide spiritual information, events, and services through a clean and user-friendly digital platform.
 
-Built with modern frontend technologies to ensure:
+## Project Overview
 
-✔ Lightning-fast performance ⚡
-✔ Clean UI & smooth navigation 🎨
-✔ Fully responsive design 📱
-✔ Scalable architecture 🧩
+Daiva Sankalpam is a devotional platform created to share spiritual content in an organized and accessible manner. The website focuses on simplicity, performance, and responsiveness across all devices. It delivers a smooth browsing experience with clear navigation and structured layout.
 
-🛠️ Tech Stack
-Technology	Purpose
-⚛️ React	UI Development
-⚡ Vite	Fast Build Tool
-🎨 CSS	Styling
-📜 JavaScript (ES6+)	Logic
-🧩 ESLint	Code Quality
-📂 Project Structure
+## Features
+
+- Fast performance using Vite
+- Clean and modern user interface
+- Fully responsive design (mobile, tablet, desktop)
+- Easy navigation between pages
+- Modular component-based architecture
+- Scalable for future enhancements
+
+## Tech Stack
+
+- React — Frontend library for UI development
+- Vite — Fast build tool and development server
+- JavaScript (ES6+) — Application logic
+- CSS — Styling and layout
+- ESLint — Code quality and consistency
+
+## Project Structure
+
 daivasankalpam-web/
 │
-├── public/        # Static assets
-├── src/
-│   ├── components/ # Reusable UI components
-│   ├── pages/      # Website pages
-│   ├── assets/     # Images & media
-│   └── App.jsx     # Main App
+├── public/          Static assets  
+├── src/  
+│   ├── components/  Reusable UI components  
+│   ├── pages/       Website pages  
+│   ├── assets/      Images and media  
+│   └── App.jsx      Main application component  
 │
-├── index.html
-├── package.json
-└── vite.config.js
-⚙️ Installation & Setup
+├── index.html  
+├── package.json  
+└── vite.config.js  
+
+## Installation and Setup
 
 Clone the repository:
 
 git clone https://github.com/SelvamThirumal/devaproject.git
 
-Navigate to project folder:
+Navigate to the project folder:
 
 cd devaproject
 
@@ -43,41 +52,24 @@ Install dependencies:
 
 npm install
 
-Run development server:
+Run the development server:
 
 npm run dev
-🌟 Features
 
-✨ Fast loading with Vite
-✨ Responsive design for all devices
-✨ Modular component structure
-✨ Easy to customize
-✨ Clean and modern UI
+## Future Enhancements
 
-📸 Screenshots
+- Admin panel integration  
+- Online booking system  
+- Payment gateway support  
+- Backend integration (MERN stack)  
+- SEO optimization  
 
-Add screenshots of your website here
+## Author
 
-🎯 Future Enhancements
+Selvam Thirumal  
+MCA Student  
+GitHub: https://github.com/SelvamThirumal  
 
-🔹 Admin panel integration
-🔹 Online services & bookings
-🔹 Payment gateway support
-🔹 Backend integration (MERN)
-🔹 SEO optimization
+## License
 
-👨‍💻 Author
-
-Selvam Thirumal
-🎓 MCA Student
-💻 Full Stack Developer
-
-🔗 GitHub: https://github.com/SelvamThirumal
-
-📜 License
-
-This project is for educational and personal use.
-
-💫 Support
-
-If you like this project, give it a ⭐ on GitHub!
+This project was developed as part of an internship program, based on tasks assigned by the organization.
